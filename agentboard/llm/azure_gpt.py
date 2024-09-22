@@ -110,6 +110,8 @@ class OPENAI_GPT_AZURE:
                     output = self.chat_inference(prompt)
                     output = output.split("\n")[0]
                     return True, output # return success, completion
+                except SystemExit as e:
+                    raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
                 except Exception as e:
                     print(f"Error on attempt {attempt + 1}") 
                     if attempt < self.max_retry_iters - 1:  # If not the last attempt
@@ -130,6 +132,8 @@ class OPENAI_GPT_AZURE:
                     output = self.completion_inference(prompt)
                     output = output.split("\n")[0]
                     return True, output # return success, completion
+                except SystemExit as e:
+                    raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
                 except Exception as e:
                     print(e)
                     print(f"Error on attempt {attempt + 1}") 

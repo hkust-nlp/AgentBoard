@@ -68,6 +68,8 @@ class OPENAI_GPT:
         for attempt in range(self.max_retry_iters):
             try:
                 return True, self.llm_inference(prompt) # return success, completion
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 print(f"Error on attempt {attempt + 1}")
                 if attempt < self.max_retry_iters - 1:  # If not the last attempt
