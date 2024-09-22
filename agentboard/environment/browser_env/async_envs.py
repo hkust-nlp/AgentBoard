@@ -132,12 +132,16 @@ class AsyncScriptBrowserEnv(Env[npt.NDArray[np.uint8], Action]):
         try:
             self.page = await aexecute_action(action, self.page, self.context)
             success = True
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             fail_error = str(e)
 
         try:
             content = await self.page.content()
             screenshot = png_bytes_to_numpy(await self.page.screenshot())
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except:
             await self.page.wait_for_load_state("load")
             content = await self.page.content()

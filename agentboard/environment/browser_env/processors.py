@@ -134,6 +134,8 @@ class TextObervationProcessor(ObservationProcessor):
                 },
             )
             return response
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             return {"result": {"subtype": "error"}}
     
@@ -344,7 +346,8 @@ class TextObervationProcessor(ObservationProcessor):
                         "text": node_str,
                     }
                     tree_str += f"{indent}{node_str}\n"
-
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 valid_node = False
 
@@ -534,7 +537,8 @@ class TextObervationProcessor(ObservationProcessor):
                         "union_bound": node["union_bound"],
                         "text": node_str,
                     }
-
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 valid_node = False
 
@@ -594,6 +598,8 @@ class TextObervationProcessor(ObservationProcessor):
                 else:
                     tab_titles[idx] = f"Tab {idx}: {open_tabs[idx].title()}"
             tab_title_str = " | ".join(tab_titles)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception:
             tab_title_str = " | ".join(
                 ["Tab {idx}" for idx in range(len(open_tabs))]
@@ -601,6 +607,8 @@ class TextObervationProcessor(ObservationProcessor):
 
         try:
             browser_info = self.fetch_browser_info(page, client)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception:
             page.wait_for_load_state("load", timeout=500)
             browser_info = self.fetch_browser_info(page, client)
@@ -660,6 +668,8 @@ class ImageObservationProcessor(ObservationProcessor):
     def process(self, page: Page, client: CDPSession) -> npt.NDArray[np.uint8]:
         try:
             screenshot = png_bytes_to_numpy(page.screenshot())
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except:
             page.wait_for_event("load")
             screenshot = png_bytes_to_numpy(page.screenshot())
