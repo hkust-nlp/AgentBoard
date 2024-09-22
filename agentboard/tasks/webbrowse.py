@@ -206,6 +206,8 @@ URL: {url}"""
                 raise
             except Error as e:
                 raise
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 raise
             step_id += 1
@@ -228,8 +230,12 @@ URL: {url}"""
         
         
         env_details = {"task_name": "webbrowse", "goal": self.agent.goal, "difficulty": self.difficulties[int(idx)]}
-        try: example_prompt = self.agent.get_example_prompt()
-        except: example_prompt = None  
+        try:
+            example_prompt = self.agent.get_example_prompt()
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
+        except:
+            example_prompt = None
         self.agentboard.log_example(idx, success, progress_score, grounding_acc, score_change_record, env_details, trajectory, example_prompt)
 
         return success, progress_score, grounding_acc, score_change_record, step_id + 1
@@ -239,6 +245,8 @@ URL: {url}"""
         try:
             completed_process = subprocess.run(["bash", "./scripts/prepare_webbrowse.sh"], check=True)
             print("Session Refreshed!")
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             print("Error: Session refreshed failed. Please check logs/webarena_tracks/error.txt for more details.")
         self.env = load_environment('BrowserEnv', self.env_config)
@@ -287,6 +295,8 @@ URL: {url}"""
                     f.write(f"[Config file id]: {config_file['task_id']}\n")
                     f.write(f"[Connection Error] {repr(e)}\n")
                     f.write(traceback.format_exc())
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 progress_scores.append(self.env.progress_score)
                 scores.append(0.0)

@@ -25,6 +25,8 @@ def parse_action(string):
             # convert all value to string
             # for key, value in params.items():
                 # params[key] = str(value)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except:
             raise Exception("Parameters in action input are not valid, please change your action input.")
         return action_type, params

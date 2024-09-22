@@ -103,6 +103,8 @@ class MovieEnv:
             action_path = self.action_path
         try:
             action_type, params = parse_action(action)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             observation = "ERROR | " + type(e).__name__ + "(" + str(e) + ")"
             done = False
@@ -143,6 +145,8 @@ class MovieEnv:
                 observation = "You can use following valid actions: {}".format(self.get_action_space(with_input=False))
             else:
                 observation = "ERROR | Invalid action: {}.".format(action_type)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             observation = "ERROR | " + type(e).__name__ + "(" + str(e) + ")"
             done = False

@@ -134,6 +134,8 @@ class sheet_toolkits:
             self.spreadsheet = self.client.open_by_key(self.spreadsheet_id)
             print("Created Success")
             print(f"SpreadSheet_id:{self.spreadsheet_id}")
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             print(error)
 
@@ -151,6 +153,8 @@ class sheet_toolkits:
     def open_sheet(self, name):
         try:
             self.worksheet = self.spreadsheet.worksheet(name)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, self.worksheet
@@ -159,6 +163,8 @@ class sheet_toolkits:
     def del_sheet(self, name):
         try:
             self.spreadsheet.del_worksheet(name)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, f"You have deleted sheet {name} successfully"
@@ -178,6 +184,8 @@ class sheet_toolkits:
             else:
                 error = "Error: the dimension should be one of the rows/columns"
                 return False, repr(error)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, f"You have successfully freeze the {dimension} {num}"
@@ -188,6 +196,8 @@ class sheet_toolkits:
     def get_A1_annotation(self, row, col):
         try:
             result = self.worksheet.cell(int(row), int(col)).address
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, result
@@ -209,6 +219,8 @@ class sheet_toolkits:
             else:
                 self.worksheet.insert_cols(values_list, col_idx, value_input_option='RAW',
                                            inherit_from_before=False)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, self.get_all_values()[1]
@@ -229,6 +241,8 @@ class sheet_toolkits:
             else:
                 self.worksheet.insert_rows(values_list, row_idx, value_input_option='RAW',
                                            inherit_from_before=False)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, self.get_all_values()[1]
@@ -276,6 +290,8 @@ class sheet_toolkits:
             else:
                 error = "Wrong dimension, please choose from row/col"
                 return False, repr(error)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, self.get_all_values()[1]
@@ -287,6 +303,8 @@ class sheet_toolkits:
         try:
             value = convert_value_to_float(value)
             self.worksheet.update_acell(position, value)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, self.get_all_values()[1]
@@ -322,6 +340,8 @@ class sheet_toolkits:
                     return False, repr(error)
 
             return True, self.get_all_values()[1]
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
 
@@ -345,6 +365,8 @@ class sheet_toolkits:
             values_list = convert_range_to_float(values_list)
 
             self.worksheet.update(f"{start_position}:{end_position}", values_list)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, self.get_all_values()[1]
@@ -356,6 +378,8 @@ class sheet_toolkits:
     def sort_sheet_by_col(self, col_num, order):
         try:
             self.worksheet.sort((int(col_num), order))
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, self.get_all_values()[1]
@@ -367,6 +391,8 @@ class sheet_toolkits:
     def merge_cells(self, start_position, end_position):
         try:
             self.worksheet.merge_cells(f"{start_position}:{end_position}", merge_type='MERGE_ALL')
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         # time.sleep(1)
@@ -379,6 +405,8 @@ class sheet_toolkits:
     def update_note(self, position, content):
         try:
             self.worksheet.update_note(position, content)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         result = "Updated! the {}'s note is {}".format(position, self.get_note(position)[1])
@@ -394,6 +422,8 @@ class sheet_toolkits:
             max_cols = len(self.worksheet.get_all_values()[0])
             last_position = self.worksheet.cell(max_rows, max_cols).address
             result = self.worksheet.get_values(f"A1:{last_position}", combine_merged_cells=True)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, result
@@ -403,6 +433,8 @@ class sheet_toolkits:
     def get_range_values(self, start_position, end_position):
         try:
             result = self.worksheet.get_values(f"{start_position}:{end_position}", combine_merged_cells=True)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, result
@@ -413,6 +445,8 @@ class sheet_toolkits:
     def get_cell_value(self, position):
         try:
             result = self.worksheet.acell(position).value
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, result
@@ -454,6 +488,8 @@ class sheet_toolkits:
                     return False, repr(error)
 
             return True, result
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
 
@@ -470,6 +506,8 @@ class sheet_toolkits:
             results = self.worksheet.findall(query, in_row, in_column, case_sensitive=True)
             for cell in results:
                 position.append(cell.address)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, position
@@ -480,6 +518,8 @@ class sheet_toolkits:
     def get_note(self, position):
         try:
             result = self.worksheet.get_note(position)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as error:
             return False, repr(error)
         return True, result

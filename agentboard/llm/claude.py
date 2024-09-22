@@ -61,14 +61,15 @@ class CLAUDE:
         for attempt in range(self.max_retry_iters):
             try:
                 return True, self.llm_inference(prompt)  # return success, completion
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 print(f"Error on attempt {attempt + 1}")
                 if attempt < self.max_retry_iters - 1:  # If not the last attempt
                     time.sleep(self.retry_delays)  # Wait before retrying
 
                 else:
-                    print("Failed to get completion after multiple attempts.")
-                    raise e
+                    raise SystemExit('Failed to get completion after multiple attempts.') from e
 
         return False, None
 
