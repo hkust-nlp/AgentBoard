@@ -112,6 +112,8 @@ class EvalWebshop(BaseTask):
                 observation = f'You can only click the button showed in the observation. Elements within square brackets (like [Buy Now]) indicate clickable buttons or links. The recent observation is: \n{last_ava_ob}'
             except PageNumberError:
                 observation = f'The page number is limited to 5, please choose another action. The recent observation is: \n{last_ava_ob}'
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 print(f"Unexpected error occurred: {repr(e)}")
                 break
@@ -144,8 +146,12 @@ class EvalWebshop(BaseTask):
         response = requests.head(url, headers=headers)
         id = int(idx.split("_")[1])
         env_details = {"task_name": "webshop", "goal": self.agent.goal, "difficulty": self.difficulties[id]}
-        try: example_prompt = self.agent.get_example_prompt()
-        except: example_prompt = None  
+        try:
+            example_prompt = self.agent.get_example_prompt()
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
+        except:
+            example_prompt = None
         
         progress_rate = self.env.sub_reward
         
@@ -164,6 +170,8 @@ class EvalWebshop(BaseTask):
         for id in range(self.start_idx, self.end_idx):
             try:
                 score, progress_rate, grounding_acc, score_state, steps = self.evaluate_env(f'fixed_{id}')
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 score = 0
                 cnt += 1

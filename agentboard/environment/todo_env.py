@@ -16,14 +16,15 @@ class TodoEnv:
             try:
                self.todo_toolkits = todo_toolkits()
                break
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 print(f"Error on attempt {attempt + 1} to initialize todo_toolkits.")
                 if attempt <  4:  # If not the last attempt
                     time.sleep(10)  # Wait before retrying 
                 else:
-                    print("Failed to initialize todo_toolkits after multiple attempts.")
-                    raise e
-        
+                    raise SystemExit("Failed to initialize todo_toolkits after multiple attempts.") from e
+
         self.dataset = dataset
         self.reset()
 
@@ -98,6 +99,8 @@ class TodoEnv:
             action_path = self.action_path
         try:
             action_type, params = parse_action(action)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             observation = "ERROR | " + type(e).__name__ + "(" + str(e) + ")"
             done = False
@@ -130,6 +133,8 @@ class TodoEnv:
                 observation = "You can use following valid actions: {}".format(self.get_action_space(with_input=False))
             else:
                 observation = "ERROR | Invalid action: {}.".format(action_type)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             observation = "ERROR | " + type(e).__name__ + "(" + str(e) + ")"
             done = False

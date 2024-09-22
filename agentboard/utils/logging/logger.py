@@ -68,6 +68,8 @@ class SummaryLogger:
                         result = json.loads(line.strip())
                         if result["task_name"] == task_name:
                             baseline_results[model_name] = result
+                    except SystemExit as e:
+                        raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
                     except:
                         continue
         
@@ -362,6 +364,8 @@ class TaskLogger:
                         result = json.loads(line.strip())
                         if result["task_name"] == self.task_name:
                             baseline_results[model_name] = result
+                    except SystemExit as e:
+                        raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
                     except:
                         continue
         

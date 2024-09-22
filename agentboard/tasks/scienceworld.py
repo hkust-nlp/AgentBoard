@@ -116,8 +116,12 @@ class EvalScienceworld(BaseTask):
 
         
         env_details = {"task_name": task_name, "goal": self.agent.goal, "difficulty": self.env.difficulty}
-        try: example_prompt = self.agent.get_example_prompt()
-        except: example_prompt = None  
+        try:
+            example_prompt = self.agent.get_example_prompt()
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
+        except:
+            example_prompt = None
         
         progress_rate = reward
         
