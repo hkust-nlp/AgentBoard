@@ -131,6 +131,8 @@ class academia_toolkits:
             for neighbour in graph.neighbors(dictionary[node]):
                 neighbour_list.append(inv_dict[neighbour])
             return True, neighbour_list
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             return False, type(e).__name__ + "(" + str(e) + ")"  
 
@@ -147,6 +149,8 @@ class academia_toolkits:
                 return False, "There is no node named {} in the PaperNet.".format(node)
 
             return True, graph.nodes[dictionary[node]]
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             return False, type(e).__name__ + "(" + str(e) + ")"  
     
@@ -167,7 +171,8 @@ class academia_toolkits:
             # for idx, paper in enumerate(author_node_info['papers']):
                 # author_node_info['papers'][idx] = self.id2title_dict[paper]
             return True, author_node_info         
-
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             return False, type(e).__name__ + "(" + str(e) + ")"  
 
@@ -189,6 +194,8 @@ class academia_toolkits:
                 for idx, paper in enumerate(author_node_info['papers']):
                     author_node_info['papers'][idx] = self.id2title_dict[paper]
                 return True, author_node_info
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             return False, type(e).__name__ + "(" + str(e) + ")"  
 
@@ -216,6 +223,8 @@ class academia_toolkits:
             for id in range(len(edge['collaborative_papers'])):
                 new_edge['collaborative_papers'][id] = inv_dict[edge['collaborative_papers'][id]]
             return True, new_edge
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             return False, type(e).__name__ + "(" + str(e) + ")"        
     
@@ -239,6 +248,8 @@ class academia_toolkits:
 
             edge = graph.edges[dictionary[node1], dictionary[node2]]
             return True, edge
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             return False, type(e).__name__ + "(" + str(e) + ")"  
 
@@ -264,7 +275,8 @@ class academia_toolkits:
                 for id in range(len(edge['papers'])):
                     new_edge['papers'][id] = inv_dict[edge['papers'][id]]
                 return True, new_edge
-
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             return False, type(e).__name__ + "(" + str(e) + ")"  
         

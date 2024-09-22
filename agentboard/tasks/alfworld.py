@@ -135,8 +135,12 @@ class Evalalfworld(BaseTask):
         
         progress_rate = reward 
         
-        try: example_prompt = self.agent.get_example_prompt()
-        except: example_prompt = None  
+        try:
+            example_prompt = self.agent.get_example_prompt()
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
+        except:
+            example_prompt = None
         self.agentboard.log_example(index, done, progress_rate, grounding_acc_count / (i + 1), score_change_record, env_details, trajectory, example_prompt)
 
         return progress_rate, done, grounding_acc_count / (i + 1), score_change_record, i

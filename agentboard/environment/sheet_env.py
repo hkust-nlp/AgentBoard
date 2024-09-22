@@ -141,6 +141,8 @@ class SheetEnv:
             action_path = self.action_path
         try:
             action_type, params = parse_action(action)
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             observation = "ERROR | " + type(e).__name__ + "(" + str(e) + ")"
             done = False
@@ -238,6 +240,8 @@ class SheetEnv:
             else:
                 observation = "ERROR | Invalid action: {}. Please choose another valid action from {}".format(action_type,
                                                                                                       self.get_action_space())
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             observation_space = self.sheet_toolkits.get_all_values()[1]
             self.observation_space = observation_space

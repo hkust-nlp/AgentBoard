@@ -150,6 +150,8 @@ def gitlab_get_project_memeber_role(page: Page, account_name: str) -> str:
                 return document.querySelectorAll("td.col-max-role span")[{account_idx}].outerText;
             }})()"""
         )
+    except SystemExit as e:
+        raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
     except Exception:
         role = ""
 
@@ -213,6 +215,8 @@ class Evaluator(object):
     def get_last_action(trajectory: Trajectory) -> Action:
         try:
             last_action = trajectory[-1]
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception:
             raise ValueError(
                 "The last element of trajectory should be an action, add a fake stop action if needed"
@@ -224,6 +228,8 @@ class Evaluator(object):
     def get_last_state(trajectory: Trajectory) -> StateInfo:
         try:
             last_state = trajectory[-2]
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception:
             raise ValueError(
                 "The second last element of trajectory should be a state, add a fake stop action if needed"
@@ -419,6 +425,8 @@ class HTMLContentEvaluator(Evaluator):
                     try:
                         for prep_action in target["prep_actions"]:
                             page.evaluate(f"() => {prep_action}")
+                    except SystemExit as e:
+                        raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
                     except Exception:
                         pass
                 try:
@@ -426,6 +434,8 @@ class HTMLContentEvaluator(Evaluator):
                     if not selected_element:
                         selected_element = ""
                     selected_element = str(selected_element)
+                except SystemExit as e:
+                    raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
                 except Exception:
                     # the page is wrong, return empty
                     selected_element = ""
@@ -679,6 +689,8 @@ class HTMLContentSoftEvaluator(EvaluatorPartial):
                     if not selected_element:
                         selected_element = ""
                     selected_element = str(selected_element)
+                except SystemExit as e:
+                    raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
                 except Exception:
                     # the page is wrong, return empty
                     selected_element = ""

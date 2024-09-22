@@ -66,6 +66,8 @@ class WebAgentSiteEnv(gym.Env):
         if action_name == 'search':
             try:
                 search_bar = self.browser.find_element_by_id('search_input')
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception:
                 pass
             else:
@@ -95,6 +97,8 @@ class WebAgentSiteEnv(gym.Env):
         # Determine if a search bar is available
         try:
             search_bar = self.browser.find_element_by_id('search_input')
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception:
             has_search_bar = False
         else:

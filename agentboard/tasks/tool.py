@@ -235,7 +235,8 @@ class EvalTool(BaseTask):
 
                     logger.info("Example {} | Finished with {}".format(id, output))
                     break
-
+            except SystemExit as e:
+                raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
             except Exception as e:
                 done = False
                 output = "Example {} | Error: {}".format(id, str(e))
@@ -261,8 +262,12 @@ class EvalTool(BaseTask):
         logger.info("Example {} | Ground Truth: {}".format(id, str(ground_truth)) )
         
         env_details = {"task_name": tool, "goal": goal, "difficulty": difficulty}
-        try: example_prompt = self.agent.get_example_prompt()
-        except: example_prompt = None  
+        try:
+            example_prompt = self.agent.get_example_prompt()
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
+        except:
+            example_prompt = None
         
         progress_rate = reward
         self.agentboard.log_example(id, success, progress_rate, grounding_acc_count / (step_id + 1), score_change_record, env_details, trajectory, example_prompt)

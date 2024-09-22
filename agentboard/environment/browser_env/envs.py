@@ -281,6 +281,8 @@ class ScriptBrowserEnv(Env[Dict[str, Observation], Action]):
                 self.observation_handler.action_processor,
             )
             success = True
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             fail_error = str(e)
 
@@ -354,6 +356,8 @@ class ScriptBrowserEnv(Env[Dict[str, Observation], Action]):
                 self.progress_score = progress_score
                 self.progress_content = content_set
             self.reward = self.progress_score
+        except SystemExit as e:
+            raise SystemExit(f'FATAL ERROR | {type(e).__name__} ({e})') from e
         except Exception as e:
             print(f"Progress score ERROR: {str(e)}")
             #####
