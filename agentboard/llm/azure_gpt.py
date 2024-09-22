@@ -118,8 +118,7 @@ class OPENAI_GPT_AZURE:
                         time.sleep(self.retry_delays)  # Wait before retrying
                     
                     else:
-                        print("Failed to get completion after multiple attempts.")
-                        # raise e
+                        raise SystemExit('Failed to get completion after multiple attempts.') from e
                         
             return False, None
         
@@ -141,8 +140,7 @@ class OPENAI_GPT_AZURE:
                         time.sleep(self.retry_delays)  # Wait before retrying
                     
                     else:
-                        print("Failed to get completion after multiple attempts.")
-                        raise e
+                        raise SystemExit('Failed to get completion after multiple attempts.') from e
                         
             return False, None
     
